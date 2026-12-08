@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course Vault</title>
+<style>
+:root{--bg:#f6f7f9;--ink:#14213d;--mute:#5b6577;--line:#dde1e8;--card:#fff;--accent:#1f5fbf}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1420;--ink:#e8ecf4;--mute:#9aa5b8;--line:#263047;--card:#161d2d;--accent:#6aa3ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,serif}
+main{max-width:720px;margin:0 auto;padding:32px 18px 64px}
+h1{font-size:2rem;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 24px}
+input{width:100%;padding:12px 14px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);margin-bottom:28px}
+h2{font-size:1.15rem;margin:28px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+li span{flex:1}
+a.dl{font-family:system-ui,sans-serif;font-size:.9rem;text-decoration:none;color:var(--accent);border:1px solid var(--accent);border-radius:6px;padding:6px 12px;white-space:nowrap}
+.empty{color:var(--mute);display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Course Vault</h1>
+<p class="sub">Free PDF lessons. Open or download any file, no login needed.</p>
+<input id="q" type="search" placeholder="Search lessons" aria-label="Search lessons">
+<section class="course">
+<h2>Power BI: 10 lessons</h2>
+<ul>
+<li><span>Lesson 1: Power BI Architecture &amp; Your First Report</span><a class="dl" href="power-bi/lesson-1-architecture-first-report.pdf" download>Download</a></li>
+<li><span>Lesson 2: Data Cleaning &amp; ETL in Power Query</span><a class="dl" href="power-bi/lesson-2-data-cleaning-etl.pdf" download>Download</a></li>
+<li><span>Lesson 3: Shaping, Merging &amp; Appending Queries</span><a class="dl" href="power-bi/lesson-3-shaping-merging-appending.pdf" download>Download</a></li>
+<li><span>Lesson 4: Relational Data Modeling &amp; Star Schema Design</span><a class="dl" href="power-bi/lesson-4-data-modeling-star-schema.pdf" download>Download</a></li>
+<li><span>Lesson 5: DAX Fundamentals, Columns vs. Measures</span><a class="dl" href="power-bi/lesson-5-dax-fundamentals.pdf" download>Download</a></li>
+<li><span>Lesson 6: Mastering CALCULATE &amp; Filter Context</span><a class="dl" href="power-bi/lesson-6-calculate-filter-context.pdf" download>Download</a></li>
+<li><span>Lesson 7: Date Tables &amp; Time Intelligence DAX</span><a class="dl" href="power-bi/lesson-7-date-tables-time-intelligence.pdf" download>Download</a></li>
+<li><span>Lesson 8: Advanced Visuals &amp; Conditional Formatting</span><a class="dl" href="power-bi/lesson-8-advanced-visuals-conditional-formatting.pdf" download>Download</a></li>
+<li><span>Lesson 9: Interactive Storytelling &amp; UX Navigation</span><a class="dl" href="power-bi/lesson-9-interactive-storytelling-ux.pdf" download>Download</a></li>
+<li><span>Lesson 10: Capstone Project, Security &amp; Power BI Service</span><a class="dl" href="power-bi/lesson-10-capstone-security-service.pdf" download>Download</a></li>
+</ul>
+</section>
+<p class="empty" id="none">No lessons match your search.</p>
+</main>
+<script>
+var q=document.getElementById('q'),none=document.getElementById('none');
+q.addEventListener('input',function(){
+var t=q.value.toLowerCase().trim(),shown=0;
+document.querySelectorAll('.course').forEach(function(sec){
+var any=0;
+sec.querySelectorAll('li').forEach(function(li){
+var ok=li.textContent.toLowerCase().indexOf(t)>-1;
+li.style.display=ok?'':'none';
+if(ok)any++;
+});
+sec.style.display=any?'':'none';
+shown+=any;
+});
+none.style.display=shown?'none':'block';
+});
+</script>
+</body>
+</html>
